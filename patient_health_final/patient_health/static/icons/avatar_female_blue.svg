@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Female silhouette avatar">
+  <rect width="128" height="128" rx="16" fill="none"/>
+  <g fill="#0f172a" stroke="none" transform="translate(0,4)">
+    <!-- hair long silhouette -->
+    <path d="M36 40c8-26 56-26 56 0c0 0 2 34-28 44c0 0-12 6-20 6s-20-6-20-6C34 84 36 40 36 40z" />
+    <!-- face cutout -->
+    <circle cx="64" cy="50" r="16" fill="#ffffff" />
+    <!-- torso with blouse -->
+    <path d="M22 96c0-26 24-38 42-38s42 12 42 38v6H22v-6z" />
+    <!-- stethoscope earpieces -->
+    <circle cx="46" cy="76" r="4" fill="#0f172a" />
+    <circle cx="82" cy="76" r="4" fill="#0f172a" />
+    <!-- tubing and chest piece -->
+    <path d="M50 78c6 6 22 6 28 0" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" />
+    <circle cx="64" cy="86" r="4" fill="#0f172a" />
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="240" height="60" viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CareConnectHub logo">
+  <defs>
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2bb673" />
+      <stop offset="50%" stop-color="#0e8e6a" />
+      <stop offset="100%" stop-color="#0a6f4f" />
+    </linearGradient>
+    <filter id="logoShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  
+  <!-- Main circular logo mark -->
+  <g>
+    <!-- Outer circle with gradient -->
+    <circle cx="30" cy="30" r="28" fill="url(#mainGradient)" filter="url(#logoShadow)" />
+    
+    <!-- Inner accent circle -->
+    <circle cx="30" cy="30" r="25" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3" />
+    
+    <!-- Medical cross (vertical bar) -->
+    <rect x="25" y="8" width="10" height="44" rx="3" fill="#ffffff" />
+    
+    <!-- Medical cross (horizontal bar) -->
+    <rect x="8" y="25" width="44" height="10" rx="3" fill="#ffffff" />
+    
+    <!-- Heartbeat pulse line -->
+    <g stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+      <polyline points="8,45 14,45 17,40 20,50 23,45 30,45 37,42 40,48 43,45 52,45" />
+    </g>
+    
+    <!-- Highlight circle for depth -->
+    <circle cx="18" cy="18" r="8" fill="#ffffff" opacity="0.18" />
+  </g>
+  
+  <!-- Text: CareConnectHub -->
+  <text x="70" y="42" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#0e8e6a" letter-spacing="0.5">
+    CareConnectHub
+  </text>
+  
+  <!-- Subtext accent line -->
+  <line x1="70" y1="48" x2="240" y2="48" stroke="#2bb673" stroke-width="2.5" opacity="0.7" />
+</svg>

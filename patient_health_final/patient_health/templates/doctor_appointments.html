@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointments - Doctor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>📅 Patient Appointments</h2>
+    <p class="subtitle">All appointments booked with you</p>
+
+    {% if appointments %}
+        <div style="margin: 20px 0; padding: 10px; background-color: #d4edda; border-left: 4px solid #28a745; border-radius: 4px;">
+            ✅ All appointments have been marked as viewed
+        </div>
+        
+        <table class="data-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Contact</th>
+                    <th>Appointment Date & Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Booked On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                    <tr>
+                        <td><strong>{{ appt['patient_name'] }}</strong></td>
+                        <td>
+                            <div style="font-size: 0.85em;">
+                                📧 {{ appt['patient_email'] }}<br>
+                                📱 {{ appt['patient_phone'] or 'N/A' }}
+                            </div>
+                        </td>
+                        <td>
+                            {% if appt['appointment_datetime'] %}
+                                {{ appt['appointment_datetime']|utc_to_ist('%Y-%m-%d %H:%M IST') }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ appt['reason'] or 'No reason provided' }}</td>
+                        <td>
+                            <span class="badge {% if appt['status'] == 'Scheduled' %}badge-info{% elif appt['status'] == 'Completed' %}badge-success{% elif appt['status'] == 'Cancelled' %}badge-danger{% endif %}">
+                                {{ appt['status'] }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if appt['created_at'] %}
+                                {{ appt['created_at']|utc_to_ist('%Y-%m-%d') }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('doctor_patient_detail', patient_id=appt['patient_id']) }}" class="btn btn-sm btn-primary">View Patient</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <p>No appointments booked yet. Patients can book appointments with you on the patient portal.</p>
+            <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+
+    .empty-state p {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .data-table thead {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .data-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: bold;
+    }
+
+    .badge-info {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .badge-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .badge-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.85em;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
